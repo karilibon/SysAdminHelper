@@ -29,11 +29,7 @@ namespace SysAdminHelper.UI
                         break;
 
                     case "Сеть":
-                        AnsiConsole.Prompt(
-                            new SelectionPrompt<string>()
-                                .Title("[green]Работа с сетью[/]")
-                                .AddChoices("Информация о сетевых интерфейсах", "Доступность узла в сети (ping)", "Трассировка маршрута"));
-
+                        NetworkMenu.DrawNetworkMenu();
                         break;
 
                     case "Управление процессами и службами":

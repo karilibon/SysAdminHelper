@@ -1,5 +1,4 @@
 using System.Management;
-using Spectre.Console;
 
 namespace SysAdminHelper.Services
 {
