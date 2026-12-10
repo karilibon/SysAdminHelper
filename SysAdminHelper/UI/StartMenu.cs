@@ -1,4 +1,7 @@
 using Spectre.Console;
+using SysAdminHelper.Services;
+using SysAdminHelper.UI;
+
 
 namespace SysAdminHelper.UI
 {
@@ -19,17 +22,10 @@ namespace SysAdminHelper.UI
                     .Title("[green]Выберите действие:[/]")
                     .AddChoices("Информация о системе", "Сеть", "Пользователи", "Управление процессами и службами", "Выход"));
 
-
-                Console.Clear();
-
                 switch (choice)
                 {
                     case "Информация о системе":
-                        AnsiConsole.Prompt(
-                            new SelectionPrompt<string>()
-                                .Title("[green]Информация о системе[/]")
-                                .AddChoices("Общая информация", "Расширенная информация", "Список драйверов"));
-
+                        SystemInfoMenu.SystemInfoMenuDraw();
                         break;
 
                     case "Сеть":
@@ -48,18 +44,10 @@ namespace SysAdminHelper.UI
 
                         break;
 
-                    case "Выход":
-                        isRunning = false;
-                        break;
+                    case "Выход":   
+                        return;
                 }
             }
-
-            await AnsiConsole.Status()
-                .Spinner(Spinner.Known.Dots)
-                .StartAsync("Выход...", async ctx =>
-                {
-                    await Task.Delay(2000);
-                });
         }
     }
 }
