@@ -5,9 +5,12 @@ namespace SysAdminHelper.Services
 {
     public static class Ping
     {
-        public static void PingHost(string address, int count, int timeout, int bufferSize)
+        // Функция проверки узла в сети
+        public static int PingHost(string address, int count = 5, int timeout = 0, int bufferSize = 32)
         {
             byte[] buffer = new byte[bufferSize];
+
+            int successPing = 0;
 
             using System.Net.NetworkInformation.Ping ping = new();
 
@@ -16,7 +19,8 @@ namespace SysAdminHelper.Services
                 PingReply reply = ping.Send(address, timeout, buffer);
 
                 if (reply.Status == IPStatus.Success)
-                {
+                {   
+                    successPing++;
                     Console.WriteLine($"Ответ от {reply.Address}: время={reply.RoundtripTime}мс | размер пакета={reply.Buffer.Length} байт | TTL={reply.Options?.Ttl}");
                 }
                 else
@@ -25,7 +29,7 @@ namespace SysAdminHelper.Services
                 }
             }
 
-            
+            return successPing;
         }
     }
 }

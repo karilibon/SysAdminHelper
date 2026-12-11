@@ -53,8 +53,7 @@ namespace SysAdminHelper.UI
             AnsiConsole.MarkupLine($"[bold]Кол-во логических ядер:[/] {Markup.Escape(ProcessorService.GetNumberOfLogicalProcessors())}");
             AnsiConsole.MarkupLine($"[bold]Разрядность:[/] {Markup.Escape(ProcessorService.AddressWidth())}");
 
-            AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
-            Console.ReadKey();
+            UIHelper.WaitForExit();
 
             SystemInfoMenuDraw();
         }
@@ -75,8 +74,7 @@ namespace SysAdminHelper.UI
             AnsiConsole.MarkupLine($"[bold]Дата и время последней загрузки ОС:[/] {Markup.Escape(OSService.LastBootUpTime())}");
             AnsiConsole.MarkupLine($"[bold]Статус системы:[/] {Markup.Escape(OSService.GetStatus())}");
 
-            AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
-            Console.ReadKey();
+            UIHelper.WaitForExit();
 
             SystemInfoMenuDraw();
         }
@@ -93,8 +91,7 @@ namespace SysAdminHelper.UI
             AnsiConsole.MarkupLine($"[bold]Размер файла подкачки:[/] {Markup.Escape(MemoryService.GetSizeStoredInPagingFiles().ToString())}");
             AnsiConsole.MarkupLine($"[bold]Размер swap:[/] {Markup.Escape(MemoryService.GetTotalSwapSpaceSize().ToString())}");
 
-            AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
-            Console.ReadKey();
+            UIHelper.WaitForExit();
 
             SystemInfoMenuDraw();
         }

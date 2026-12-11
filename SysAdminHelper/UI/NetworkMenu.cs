@@ -1,5 +1,6 @@
 using Spectre.Console;
 using SysAdminHelper.Services;
+using SysAdminHelper.Services;
 
 namespace SysAdminHelper.UI
 {
@@ -17,10 +18,14 @@ namespace SysAdminHelper.UI
             switch (choice)
             {
                 case "Информация о сетевых интерфейсах":
+                    DrawAllNetworkInterfaces();
                     break;
 
                 case "Доступность узла в сети (ping)":
-                    PingMenu();
+                    DrawPingMenu();
+                    break;
+
+                case "Трассировка маршрута":
                     break;
 
                 case "Выход":
@@ -28,7 +33,7 @@ namespace SysAdminHelper.UI
             }
         }
 
-        public static void PingMenu()
+        public static void DrawPingMenu()
         {
             Console.Clear();
 
@@ -42,10 +47,28 @@ namespace SysAdminHelper.UI
 
             int count = AnsiConsole.Ask<int>("Количество запросов:");
 
-            Ping.PingHost(address, count, timeout, buffer);
+            int successCount = Ping.PingHost(address, count, timeout, buffer);
+
+            Console.WriteLine("\n");
+
+            AnsiConsole.MarkupLine($"[green]Статистика Ping для {address}[/]");
+            AnsiConsole.MarkupLine($"\tПакетов: отправлено = {count}, получено = {successCount}, потеряно = {count - successCount} \n");
 
             AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
             Console.ReadKey();
+
+            DrawNetworkMenu();
+        }
+
+        public static void DrawAllNetworkInterfaces()
+        {
+            Console.Clear();
+
+            AnsiConsole.MarkupLine("[green] Информация о сетевых адаптерах[/]");
+
+            NetworkService.GetNetworkAdapters();
+
+            UIHelper.WaitForExit();
 
             DrawNetworkMenu();
         }
