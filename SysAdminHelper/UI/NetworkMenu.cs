@@ -1,6 +1,5 @@
 using Spectre.Console;
 using SysAdminHelper.Services;
-using SysAdminHelper.Services;
 
 namespace SysAdminHelper.UI
 {
@@ -13,7 +12,7 @@ namespace SysAdminHelper.UI
             string choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("[green]Работа с сетью[/]")
-                    .AddChoices("Информация о сетевых интерфейсах", "Доступность узла в сети (ping)", "Трассировка маршрута", "Выход"));
+                    .AddChoices("Информация о сетевых интерфейсах", "Доступность узла в сети (ping)", "Трассировка маршрута (tracert)", "Выход"));
 
             switch (choice)
             {
@@ -25,7 +24,8 @@ namespace SysAdminHelper.UI
                     DrawPingMenu();
                     break;
 
-                case "Трассировка маршрута":
+                case "Трассировка маршрута (tracert)":
+                    DrawTracertMenu();
                     break;
 
                 case "Выход":
@@ -33,7 +33,20 @@ namespace SysAdminHelper.UI
             }
         }
 
-        public static void DrawPingMenu()
+        private static void DrawAllNetworkInterfaces()
+        {
+            Console.Clear();
+
+            AnsiConsole.MarkupLine("[green] Информация о сетевых адаптерах[/]");
+
+            NetworkService.GetNetworkAdapters();
+
+            UIHelper.WaitForExit();
+
+            DrawNetworkMenu();
+        }
+
+        private static void DrawPingMenu()
         {
             Console.Clear();
 
@@ -60,15 +73,18 @@ namespace SysAdminHelper.UI
             DrawNetworkMenu();
         }
 
-        public static void DrawAllNetworkInterfaces()
+        private static void DrawTracertMenu()
         {
             Console.Clear();
 
-            AnsiConsole.MarkupLine("[green] Информация о сетевых адаптерах[/]");
+            AnsiConsole.MarkupLine("[green]Трассировка маршрута (tracert)[/]");
 
-            NetworkService.GetNetworkAdapters();
+            string address = AnsiConsole.Ask<string>("Введите IP или доменное имя:");
 
-            UIHelper.WaitForExit();
+            Tracert.TraceRoute(address);
+
+            AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
+            Console.ReadKey();
 
             DrawNetworkMenu();
         }

@@ -16,17 +16,25 @@ namespace SysAdminHelper.Services
 
             for (int i = 0; i < count; i++)
             {
-                PingReply reply = ping.Send(address, timeout, buffer);
-
-                if (reply.Status == IPStatus.Success)
-                {   
-                    successPing++;
-                    Console.WriteLine($"Ответ от {reply.Address}: время={reply.RoundtripTime}мс | размер пакета={reply.Buffer.Length} байт | TTL={reply.Options?.Ttl}");
-                }
-                else
+                try
                 {
-                    Console.WriteLine($"Ошибка: {reply.Status}"); 
+                    PingReply reply = ping.Send(address, timeout, buffer);
+
+                    if (reply.Status == IPStatus.Success)
+                    {
+                        successPing++;
+                        Console.WriteLine($"Ответ от {reply.Address}: время= {reply.RoundtripTime}мс | размер пакета= {reply.Buffer.Length} байт | TTL={reply.Options?.Ttl}");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Ошибка: {reply.Status}");
+                    }
                 }
+                catch (PingException ex)
+                {
+                    Console.Write(ex);
+                }
+                
             }
 
             return successPing;
