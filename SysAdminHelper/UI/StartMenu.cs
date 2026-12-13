@@ -7,7 +7,7 @@ namespace SysAdminHelper.UI
 {
     public static class StartMenu
     {
-        public static async Task DrawStartMenu()
+        public static void DrawStartMenu()
         {
             Console.Clear();
 
@@ -20,7 +20,7 @@ namespace SysAdminHelper.UI
                 var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("[green]Выберите действие:[/]")
-                    .AddChoices("Информация о системе", "Сеть", "Пользователи", "Управление процессами и службами", "Выход"));
+                    .AddChoices("Информация о системе", "Сеть", "Пользователи", "Диски", "Управление процессами и службами", "Выход"));
 
                 switch (choice)
                 {

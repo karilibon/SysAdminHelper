@@ -12,7 +12,7 @@ namespace SysAdminHelper.UI
             string choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("[green]Работа с сетью[/]")
-                    .AddChoices("Информация о сетевых интерфейсах", "Доступность узла в сети (ping)", "Трассировка маршрута (tracert)", "Выход"));
+                    .AddChoices("Информация о сетевых интерфейсах", "Доступность узла в сети (ping)", "Трассировка маршрута (tracert)", "Сбросить DNS-кеш", "Выход"));
 
             switch (choice)
             {
@@ -28,8 +28,24 @@ namespace SysAdminHelper.UI
                     DrawTracertMenu();
                     break;
 
+                case "Сбросить DNS-кеш":
+                    DrawFlushDns();
+                    break;
+
                 case "Выход":
                     return;
+            }
+        }
+
+        private static void DrawFlushDns()
+        {
+            Console.Clear();
+
+            bool confirm = AnsiConsole.Confirm("[yellow bold]Вы действительно хотите очистить DNS-кэш?[/]");
+
+            if (confirm)
+            {
+                FlushDns.Flush();
             }
         }
 
