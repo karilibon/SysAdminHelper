@@ -18,9 +18,9 @@ namespace SysAdminHelper.UI
             while (isRunning)
             {
                 var choice = AnsiConsole.Prompt(
-                new SelectionPrompt<string>()
-                    .Title("[green]Выберите действие:[/]")
-                    .AddChoices("Информация о системе", "Сеть", "Пользователи", "Диски", "Управление процессами и службами", "Выход"));
+                    new SelectionPrompt<string>()
+                        .Title("[green]Выберите действие:[/]")
+                        .AddChoices("Информация о системе", "Сеть", "Пользователи", "Диски", "Управление процессами и службами", "Выход"));
 
                 switch (choice)
                 {
@@ -32,15 +32,18 @@ namespace SysAdminHelper.UI
                         NetworkMenu.DrawNetworkMenu();
                         break;
 
-                    case "Управление процессами и службами":
-                        AnsiConsole.Prompt(
-                            new SelectionPrompt<string>()
-                                .Title("[green]Управление процессами и службами[/]")
-                                .AddChoices("Список процессов", "Список запущенных служб"));
-
+                    case "Пользователи":
                         break;
 
-                    case "Выход":   
+                    case "Диски":
+                        break;
+
+                    case "Управление процессами и службами":
+                        ProcessesMenu.DrawProcessesMenu();
+                        break;
+
+                    case "Выход":
+                        Console.Clear();   
                         return;
                 }
             }

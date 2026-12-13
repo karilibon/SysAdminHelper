@@ -33,6 +33,7 @@ namespace SysAdminHelper.UI
                     break;
 
                 case "Выход":
+                    Console.Clear();
                     return;
             }
         }

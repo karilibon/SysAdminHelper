@@ -11,6 +11,8 @@ namespace SysAdminHelper.UI
             while (Console.ReadKey(true).Key != ConsoleKey.Q)
             {
             }
+
+            Console.Clear();
         }
     }
 }
