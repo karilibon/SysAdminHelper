@@ -28,7 +28,7 @@ namespace SysAdminHelper.Services
                 List<ProcessInfo> processes = GetProcesses(search, sortBy, descending);
                 DrawTable(processes, search, sortBy, descending);
 
-                string choice = AnsiConsole.Prompt(
+                var choice = AnsiConsole.Prompt(
                     new SelectionPrompt<string>()
                         .Title("[green]Выберите действие:[/]")
                         .AddChoices(
@@ -80,17 +80,18 @@ namespace SysAdminHelper.Services
                         break;
 
                     case "Выход":
+                        Console.Clear();
                         return;
                 }
             }
         }
 
-        // Просто вывести список процессов по умолчанию (по CPU).
-        public static void GetAllProcesses()
-        {
-            List<ProcessInfo> processes = GetProcesses(null, "CPU", true);
-            DrawTable(processes, null, "CPU", true);
-        }
+        // // Просто вывести список процессов по умолчанию (по CPU).
+        // public static void GetAllProcesses()
+        // {
+        //     List<ProcessInfo> processes = GetProcesses(null, "CPU", true);
+        //     DrawTable(processes, null, "CPU", true);
+        // }
 
         // Получаем список процессов. CPU считается по разнице двух замеров с паузой 500 мс.
         public static List<ProcessInfo> GetProcesses(string? search, string sortBy, bool descending)
