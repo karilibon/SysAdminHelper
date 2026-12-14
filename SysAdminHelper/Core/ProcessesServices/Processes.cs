@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Spectre.Console;
+using SysAdminHelper.UI;
 
 namespace SysAdminHelper.Services
 {
@@ -359,7 +360,7 @@ namespace SysAdminHelper.Services
                 AnsiConsole.MarkupLine($"[red]{Markup.Escape(message)}[/]");
             }
 
-            WaitForAnyKey();
+            UIHelper.WaitForExit();
         }
 
         private static void KillProcessByName()
@@ -387,13 +388,7 @@ namespace SysAdminHelper.Services
                 AnsiConsole.MarkupLine($"[red]{Markup.Escape(message)}[/]");
             }
 
-            WaitForAnyKey();
-        }
-
-        private static void WaitForAnyKey()
-        {
-            AnsiConsole.MarkupLine("[grey]Нажмите любую клавишу для продолжения...[/]");
-            Console.ReadKey(true);
+            UIHelper.WaitForExit();
         }
     }
 }

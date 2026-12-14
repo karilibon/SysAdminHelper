@@ -1,7 +1,6 @@
 using System.ServiceProcess;
 using SysAdminHelper.UI;
 using Spectre.Console;
-using System.Security.Principal;
 using System.ComponentModel;
 
 namespace SysAdminHelper.Services
@@ -112,20 +111,10 @@ namespace SysAdminHelper.Services
             AnsiConsole.MarkupLine($"[grey]Всего служб: {services.Count()}[/]");
         }
 
-        private static bool IsAdministrator()
-        {
-            using WindowsIdentity identity = WindowsIdentity.GetCurrent();
-
-            WindowsPrincipal principal = new WindowsPrincipal(identity);
-
-            return principal.IsInRole(WindowsBuiltInRole.Administrator);
-        }
-
-
         private static void StartService(string serviceName)
         {
             Console.Clear();
-            if (!IsAdministrator())
+            if (!Administrator.IsAdministrator())
             {
                 AnsiConsole.MarkupLine(
                     "[red]Недостаточно прав. Запустите программу от имени администратора.[/]");
@@ -179,7 +168,7 @@ namespace SysAdminHelper.Services
         {
             Console.Clear();
 
-            if (!IsAdministrator())
+            if (!Administrator.IsAdministrator())
             {
                 AnsiConsole.MarkupLine(
                     "[red]Недостаточно прав. Запустите программу от имени администратора.[/]");
@@ -239,7 +228,7 @@ namespace SysAdminHelper.Services
         {
             Console.Clear();
 
-            if (!IsAdministrator())
+            if (!Administrator.IsAdministrator())
             {
                 AnsiConsole.MarkupLine(
                     "[red]Недостаточно прав. Запустите программу от имени администратора.[/]");
