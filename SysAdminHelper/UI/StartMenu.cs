@@ -36,6 +36,7 @@ namespace SysAdminHelper.UI
                         break;
 
                     case "Диски":
+                        DisksMenu.DrawDisksMenu();
                         break;
 
                     case "Управление процессами и службами":
