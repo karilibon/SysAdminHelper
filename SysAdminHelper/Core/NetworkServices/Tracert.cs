@@ -20,7 +20,7 @@ namespace SysAdminHelper.Services
 {
     public static class Tracert
     {
-        public static void TraceRoute(string destination, int bufferSize = 32, int maxHops = 30, int timeout = 4000)
+        public static void TraceRoute(string destination, int bufferSize = 32, int maxHops = 30, int timeout = 4000, List<string>? report = null)
         {
             IPAddress? address;
 
@@ -33,11 +33,15 @@ namespace SysAdminHelper.Services
             if (address == null)
             {
                 AnsiConsole.MarkupLine("[red]Не удалось определить IP-адрес.[/]");
+                report?.Add($"Трассировка {destination}: не удалось определить IP-адрес.");
                 return;
             }
 
             AnsiConsole.MarkupLine($"[green]Трассировка маршрута к [/]{destination} ({address})");
             AnsiConsole.MarkupLine($"[green]Максимальное количество узлов:[/] {maxHops}");
+
+            report?.Add($"Трассировка маршрута к {destination} ({address})");
+            report?.Add($"Максимальное количество узлов: {maxHops}");
 
             using System.Net.NetworkInformation.Ping ping = new();
 
@@ -48,6 +52,7 @@ namespace SysAdminHelper.Services
             for (int ttl = 1; ttl <= maxHops; ttl++)
             {
                 IPAddress? hopAddress = null;
+                string reportLine = $"Узел {ttl}:";
 
                 AnsiConsole.Markup($"Узел {ttl}:");
 
@@ -62,12 +67,14 @@ namespace SysAdminHelper.Services
                         if (reply.Status == IPStatus.TimedOut)
                         {
                             AnsiConsole.Markup(" * ");
+                            reportLine += " * ";
                             continue;
                         }
                         
                         if (reply.Address != null)
                         {
                             AnsiConsole.Markup($" {reply.RoundtripTime} мс ");
+                            reportLine += $" {reply.RoundtripTime} мс ";
                             hopAddress = reply.Address;
                         }
 
@@ -81,19 +88,23 @@ namespace SysAdminHelper.Services
                         else
                         {
                             AnsiConsole.Markup($"Ошибка: {reply.Status}");
+                            reportLine += $" Ошибка: {reply.Status}";
                         }
                     }
                     catch (PingException ex)
                     {
                         Console.Write(ex);
+                        reportLine += $" Ошибка: {ex.Message}";
                     }
                 }
 
                 AnsiConsole.Markup($"{hopAddress?.ToString() ?? "-"} \n");
+                report?.Add($"{reportLine} {hopAddress?.ToString() ?? "-"}");
 
                 if (destinationReached)
                 {
                     AnsiConsole.MarkupLine("[green]Трассировка завершена.[/]");
+                    report?.Add("Трассировка завершена.");
                     break;
                 }
             }

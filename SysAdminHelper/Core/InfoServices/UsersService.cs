@@ -13,6 +13,7 @@ namespace SysAdminHelper.Services
             using (searcher)
             {
                 var table = new Table();
+                List<string> lines = new List<string>();
 
                 table.AddColumn("Имя пользователя");
                 table.AddColumn("Домен");
@@ -20,14 +21,21 @@ namespace SysAdminHelper.Services
 
                 foreach (ManagementObject user in searcher.Get())
                 {
+                    string name = user["Name"]?.ToString() ?? "Неизвестно";
+                    string domain = user["Domain"]?.ToString() ?? "Неизвестно";
+                    bool disabled = Convert.ToBoolean(user["Disabled"]);
 
                     table.AddRow(
-                        user["Name"]?.ToString() ?? "Неизвестно",
-                        user["Domain"]?.ToString() ?? "Неизвестно",
-                        Convert.ToBoolean(user["Disabled"]) ? "[red]Отключён[/]" : "[green]Активен[/]");
+                        name,
+                        domain,
+                        disabled ? "[red]Отключён[/]" : "[green]Активен[/]");
+
+                    lines.Add($"{name} | {domain} | {(disabled ? "Отключён" : "Активен")}");
                 }
 
                 AnsiConsole.Write(table);
+
+                UIHelper.SaveReport("local_users", lines);
 
                 UIHelper.WaitForExit();
             }
@@ -45,6 +53,13 @@ namespace SysAdminHelper.Services
 
             AnsiConsole.MarkupLine(
                 $"[yellow]Компьютер:[/] {Environment.MachineName}");
+
+            UIHelper.SaveReport("current_session", new List<string>
+            {
+                $"Пользователь: {Environment.UserName}",
+                $"Домен: {Environment.UserDomainName}",
+                $"Компьютер: {Environment.MachineName}"
+            });
         }
     }
     

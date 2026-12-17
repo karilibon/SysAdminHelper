@@ -20,7 +20,7 @@ namespace SysAdminHelper.UI
                 var choice = AnsiConsole.Prompt(
                     new SelectionPrompt<string>()
                         .Title("[green]Выберите действие:[/]")
-                        .AddChoices("Информация о системе", "Сеть", "Пользователи", "Диски", "Управление процессами и службами", "Выход"));
+                        .AddChoices("Информация о системе", "Сеть", "Пользователи", "Диски", "Управление процессами и службами", "Диагностика и журнал", "Выход"));
 
                 switch (choice)
                 {
@@ -33,6 +33,7 @@ namespace SysAdminHelper.UI
                         break;
 
                     case "Пользователи":
+                        UsersMenu.DrawDisksMenu();
                         break;
 
                     case "Диски":
@@ -43,8 +44,13 @@ namespace SysAdminHelper.UI
                         ProcessesMenu.DrawProcessesMenu();
                         break;
 
+                    case "Диагностика и журнал":
+                        DiagnosticsMenu.DrawDiagnosticsMenu();
+                        break;
+
                     case "Выход":
-                        Console.Clear();   
+                        Console.Clear();
+                        AnsiConsole.MarkupLine($"[green]Создано отчётов за сессию: {ReportService.ReportsCreated}[/]");
                         return;
                 }
             }

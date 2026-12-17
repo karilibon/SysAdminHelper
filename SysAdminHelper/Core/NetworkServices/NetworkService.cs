@@ -3,6 +3,7 @@ using Spectre.Console.Rendering;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using SysAdminHelper.UI;
 
 namespace SysAdminHelper.Services
 {
@@ -29,13 +30,39 @@ namespace SysAdminHelper.Services
 
             AnsiConsole.MarkupLine($"[grey]Всего адаптеров: {adapters.Length} | Активных: {activeCount}[/]\n");
 
+            List<string> report = new List<string>();
+
             foreach (NetworkInterface adapter in adapters)
             {
                 DisplayAdapter(adapter);
+
+                IPInterfaceProperties properties = adapter.GetIPProperties();
+                report.Add($"Адаптер: {adapter.Name}");
+                report.Add($"  Описание: {adapter.Description}");
+                report.Add($"  Статус: {adapter.OperationalStatus}");
+                report.Add($"  Тип: {adapter.NetworkInterfaceType}");
+                report.Add($"  Скорость: {adapter.Speed / 1_000_000.0:F2} Мбит/с");
+
+                foreach (UnicastIPAddressInformation ip in properties.UnicastAddresses)
+                {
+                    report.Add($"  IP: {ip.Address}");
+                }
+
+                foreach (GatewayIPAddressInformation gateway in properties.GatewayAddresses)
+                {
+                    report.Add($"  Шлюз: {gateway.Address}");
+                }
+
+                foreach (IPAddress dns in properties.DnsAddresses)
+                {
+                    report.Add($"  DNS: {dns}");
+                }
             }
 
             AnsiConsole.Write(
                 new Rule().RuleStyle("cyan"));
+
+            UIHelper.SaveReport("network_adapters", report);
         }
 
         private static void DisplayAdapter(NetworkInterface adapter)

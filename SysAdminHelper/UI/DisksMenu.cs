@@ -72,6 +72,8 @@ namespace SysAdminHelper.UI
                 }
             }
 
+            UIHelper.SaveReport("largest_files", files);
+
             UIHelper.WaitForExit();
 
             DrawDisksMenu();
@@ -102,6 +104,8 @@ namespace SysAdminHelper.UI
                 AnsiConsole.MarkupLine($"[grey]Найдено файлов: {files.Count}[/]");
             }
 
+            UIHelper.SaveReport("file_search_mask", files);
+
             UIHelper.WaitForExit();
 
             DrawDisksMenu();
@@ -131,6 +135,8 @@ namespace SysAdminHelper.UI
 
                 AnsiConsole.MarkupLine($"[grey]Найдено файлов: {files.Count}[/]");
             }
+
+            UIHelper.SaveReport("file_search_content", files);
 
             UIHelper.WaitForExit();
 

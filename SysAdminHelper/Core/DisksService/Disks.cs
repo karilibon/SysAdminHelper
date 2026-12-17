@@ -11,6 +11,7 @@ namespace SysAdminHelper.Services
             DriveInfo[] drives = DriveInfo.GetDrives();
 
             var table = new Table();
+            List<string> lines = new List<string>();
             table.Border(TableBorder.Rounded);
 
             table.Title("[bold green]Информация о дисках[/]");
@@ -41,6 +42,8 @@ namespace SysAdminHelper.Services
                         used.ToString("F2"),
                         free.ToString("F2")
                     );
+
+                    lines.Add($"{drive.Name} | {drive.DriveType} | {drive.DriveFormat} | всего: {total:F2} ГБ | занято: {used:F2} ГБ | свободно: {free:F2} ГБ");
                 }
                 catch (IOException)
                 {
@@ -53,6 +56,7 @@ namespace SysAdminHelper.Services
             }
 
             AnsiConsole.Write(table);
+            UIHelper.SaveReport("disks_info", lines);
         }
     }
 }

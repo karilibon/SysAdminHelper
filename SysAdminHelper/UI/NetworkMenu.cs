@@ -77,12 +77,19 @@ namespace SysAdminHelper.UI
 
             int count = AnsiConsole.Ask<int>("Количество запросов:");
 
-            int successCount = Ping.PingHost(address, count, timeout, buffer);
+            List<string> report = new List<string> { $"Ping {address}" };
+
+            int successCount = Ping.PingHost(address, count, timeout, buffer, report);
 
             Console.WriteLine("\n");
 
             AnsiConsole.MarkupLine($"[green]Статистика Ping для {address}[/]");
             AnsiConsole.MarkupLine($"\tПакетов: отправлено = {count}, получено = {successCount}, потеряно = {count - successCount} \n");
+
+            report.Add($"Статистика Ping для {address}");
+            report.Add($"Пакетов: отправлено = {count}, получено = {successCount}, потеряно = {count - successCount}");
+
+            UIHelper.SaveReport("ping", report);
 
             AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
             Console.ReadKey();
@@ -98,7 +105,10 @@ namespace SysAdminHelper.UI
 
             string address = AnsiConsole.Ask<string>("Введите IP или доменное имя:");
 
-            Tracert.TraceRoute(address);
+            List<string> report = new List<string>();
+            Tracert.TraceRoute(address, report: report);
+
+            UIHelper.SaveReport("tracert", report);
 
             AnsiConsole.MarkupLine("\n[grey italic]Нажмите любую клавишу для продолжения...[/]");
             Console.ReadKey();

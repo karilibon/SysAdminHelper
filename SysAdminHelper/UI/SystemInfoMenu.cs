@@ -44,15 +44,25 @@ namespace SysAdminHelper.UI
 
             AnsiConsole.MarkupLine("[green]Информация о процессоре[/]");
 
-            AnsiConsole.MarkupLine($"[bold]Процессор:[/] {Markup.Escape(ProcessorService.GetProcessorName())}");
-            AnsiConsole.MarkupLine($"[bold]Производитель:[/] {Markup.Escape(ProcessorService.GetManufacturer())}");
-            AnsiConsole.MarkupLine($"[bold]Id Процессора:[/] {Markup.Escape(ProcessorService.GetProcessorId())}");
-            AnsiConsole.MarkupLine($"[bold]Сокет:[/] {Markup.Escape(ProcessorService.GetSocketDesignation())}");
-            AnsiConsole.MarkupLine($"[bold]Архитектура:[/] {Markup.Escape(ProcessorService.GetArchitecture())}");
-            AnsiConsole.MarkupLine($"[bold]Семейство:[/] {Markup.Escape(ProcessorService.GetFamily())}");
-            AnsiConsole.MarkupLine($"[bold]Кол-во физических ядер:[/] {Markup.Escape(ProcessorService.GetNumberOfCores())}");
-            AnsiConsole.MarkupLine($"[bold]Кол-во логических ядер:[/] {Markup.Escape(ProcessorService.GetNumberOfLogicalProcessors())}");
-            AnsiConsole.MarkupLine($"[bold]Разрядность:[/] {Markup.Escape(ProcessorService.AddressWidth())}");
+            List<string> lines = new List<string>
+            {
+                $"Процессор: {ProcessorService.GetProcessorName()}",
+                $"Производитель: {ProcessorService.GetManufacturer()}",
+                $"Id Процессора: {ProcessorService.GetProcessorId()}",
+                $"Сокет: {ProcessorService.GetSocketDesignation()}",
+                $"Архитектура: {ProcessorService.GetArchitecture()}",
+                $"Семейство: {ProcessorService.GetFamily()}",
+                $"Кол-во физических ядер: {ProcessorService.GetNumberOfCores()}",
+                $"Кол-во логических ядер: {ProcessorService.GetNumberOfLogicalProcessors()}",
+                $"Разрядность: {ProcessorService.AddressWidth()}"
+            };
+
+            foreach (string line in lines)
+            {
+                AnsiConsole.MarkupLine(Markup.Escape(line));
+            }
+
+            UIHelper.SaveReport("processor_info", lines);
 
             UIHelper.WaitForExit();
 
@@ -65,15 +75,25 @@ namespace SysAdminHelper.UI
 
             AnsiConsole.MarkupLine("[green]Информация о операционной системе[/]");
 
-            AnsiConsole.MarkupLine($"[bold]Название:[/] {Markup.Escape(OSService.GetOSName())}");
-            AnsiConsole.MarkupLine($"[bold]Производитель:[/] {Markup.Escape(OSService.GetManufacturer())}");
-            AnsiConsole.MarkupLine($"[bold]Версия:[/] {Markup.Escape(OSService.GetVersion())}");
-            AnsiConsole.MarkupLine($"[bold]Версия сборки:[/] {Markup.Escape(OSService.GetBuildNumber())}");
-            AnsiConsole.MarkupLine($"[bold]Архитектура ОС:[/] {Markup.Escape(OSService.GetOSArchitecture())}");
-            AnsiConsole.MarkupLine($"[bold]Серийный номер:[/] {Markup.Escape(OSService.GetSerialNumber())}");
-            AnsiConsole.MarkupLine($"[bold]Зарегестрированный пользователь:[/] {Markup.Escape(OSService.GetRegisteredUser())}");
-            AnsiConsole.MarkupLine($"[bold]Дата и время последней загрузки ОС:[/] {Markup.Escape(OSService.LastBootUpTime())}");
-            AnsiConsole.MarkupLine($"[bold]Статус системы:[/] {Markup.Escape(OSService.GetStatus())}");
+            List<string> lines = new List<string>
+            {
+                $"Название: {OSService.GetOSName()}",
+                $"Производитель: {OSService.GetManufacturer()}",
+                $"Версия: {OSService.GetVersion()}",
+                $"Версия сборки: {OSService.GetBuildNumber()}",
+                $"Архитектура ОС: {OSService.GetOSArchitecture()}",
+                $"Серийный номер: {OSService.GetSerialNumber()}",
+                $"Зарегистрированный пользователь: {OSService.GetRegisteredUser()}",
+                $"Дата и время последней загрузки ОС: {OSService.LastBootUpTime()}",
+                $"Статус системы: {OSService.GetStatus()}"
+            };
+
+            foreach (string line in lines)
+            {
+                AnsiConsole.MarkupLine(Markup.Escape(line));
+            }
+
+            UIHelper.SaveReport("os_info", lines);
 
             UIHelper.WaitForExit();
 
@@ -86,11 +106,25 @@ namespace SysAdminHelper.UI
 
             AnsiConsole.MarkupLine("[green]Информация о памяти[/]");
 
-            AnsiConsole.MarkupLine($"[bold]Память(занято | свободно | всего):[/] {Markup.Escape((MemoryService.GetVisibleMemorySize() / MemoryService.GetFreePhysicalMemory()).ToString())} Гб | {Markup.Escape(MemoryService.GetFreePhysicalMemory().ToString())} Гб | {Markup.Escape(MemoryService.GetVisibleMemorySize().ToString())} Гб");
-            AnsiConsole.MarkupLine($"[bold]Виртуальная память[/] {Markup.Escape(MemoryService.GetTotalVirtualMemorySize().ToString())}");
-            AnsiConsole.MarkupLine($"[bold]Свободная виртуальная память:[/] {Markup.Escape(MemoryService.GetFreeVirtualMemory().ToString())}");
-            AnsiConsole.MarkupLine($"[bold]Размер файла подкачки:[/] {Markup.Escape(MemoryService.GetSizeStoredInPagingFiles().ToString())}");
-            AnsiConsole.MarkupLine($"[bold]Размер swap:[/] {Markup.Escape(MemoryService.GetTotalSwapSpaceSize().ToString())}");
+            double total = MemoryService.GetVisibleMemorySize();
+            double free = MemoryService.GetFreePhysicalMemory();
+            double used = Math.Round(total - free, 2);
+
+            List<string> lines = new List<string>
+            {
+                $"Память (занято | свободно | всего): {used} Гб | {free} Гб | {total} Гб",
+                $"Виртуальная память: {MemoryService.GetTotalVirtualMemorySize()} Гб",
+                $"Свободная виртуальная память: {MemoryService.GetFreeVirtualMemory()} Гб",
+                $"Размер файла подкачки: {MemoryService.GetSizeStoredInPagingFiles()} Гб",
+                $"Размер swap: {MemoryService.GetTotalSwapSpaceSize()} Гб"
+            };
+
+            foreach (string line in lines)
+            {
+                AnsiConsole.MarkupLine(Markup.Escape(line));
+            }
+
+            UIHelper.SaveReport("memory_info", lines);
 
             UIHelper.WaitForExit();
 
