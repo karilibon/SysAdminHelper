@@ -14,7 +14,6 @@ namespace SysAdminHelper.Services
     [SupportedOSPlatform("windows")]
     public static class EventLogService
     {
-        // Возвращает последние count записей журнала с фильтром по уровню и источнику.
         public static List<EventLogEntryInfo> GetEntries(string logName, string? level, string? source, int count)
         {
             List<EventLogEntryInfo> result = new List<EventLogEntryInfo>();

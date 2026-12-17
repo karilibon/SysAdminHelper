@@ -6,7 +6,6 @@ namespace SysAdminHelper.Services
     {
         public static int ReportsCreated { get; private set; }
 
-        // Сохраняет текст отчёта в папку reports и возвращает путь к файлу.
         public static string? SaveReport(string operationName, string content)
         {
             try

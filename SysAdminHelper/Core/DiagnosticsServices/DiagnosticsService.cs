@@ -18,7 +18,6 @@ namespace SysAdminHelper.Services
             }
             catch
             {
-                // Если WMI недоступен, берём данные из .NET.
             }
 
             return RuntimeInformation.OSDescription;
@@ -44,7 +43,6 @@ namespace SysAdminHelper.Services
             }
             catch
             {
-                // Не удалось получить загрузку CPU.
             }
 
             return 0;
