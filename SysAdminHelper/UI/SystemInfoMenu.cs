@@ -12,7 +12,7 @@ namespace SysAdminHelper.UI
             string choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("[green]Выберите действие:[/]")
-                    .AddChoices("Общая информация", "Операционная система", "Процессор", "Память", "Диски", "Графический ускоритель", "Выход"));
+                    .AddChoices("Общая информация", "Операционная система", "Процессор", "Память", "Диски", "Выход"));
 
             switch (choice)
             {
@@ -26,9 +26,6 @@ namespace SysAdminHelper.UI
 
                 case "Память":
                     MemoryInfo();
-                    break;
-                
-                case "Графический ускоритель":
                     break;
                 
                 case "Выход":
