@@ -38,7 +38,7 @@ namespace SysAdminHelper.UI
 
         private static void DrawListOfServices()
         {
-            throw new NotImplementedException();
+            Services.Services.ServiceManager();
         }
     }
 }

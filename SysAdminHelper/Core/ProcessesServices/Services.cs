@@ -27,7 +27,8 @@ namespace SysAdminHelper.Services
                             "Информация о службе",
                             "Запустить службу",
                             "Остановить службу",
-                            "Перезапустить службу"
+                            "Перезапустить службу",
+                            "Выход"
                         ));
 
                 switch (choice)
@@ -60,8 +61,9 @@ namespace SysAdminHelper.Services
                         RestartService(AnsiConsole.Ask<string>("Введите имя службы:"));
                         UIHelper.WaitForExit();
                         break;
-
-
+                    case "Выход":
+                        Console.Clear();
+                        return;
                 }
             }
         }
